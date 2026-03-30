@@ -9,7 +9,7 @@ import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "SN_NOT_CONTROL_ENVIOS", schema = "SNIES_HECAA_V3")
+@Table(name = "UNIDEV_EMAIL_QUEUE")
 public class EmailQueueItem {
 
   @Id

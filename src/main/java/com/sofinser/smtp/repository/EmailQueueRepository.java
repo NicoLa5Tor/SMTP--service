@@ -1,5 +1,6 @@
 package com.sofinser.smtp.repository;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,10 +12,10 @@ import com.sofinser.smtp.model.EmailQueueItem;
 
 public interface EmailQueueRepository extends JpaRepository<EmailQueueItem, Long> {
 
-  @Query(value = "select * from SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS " +
+  @Query(value = "select * from UNIDEV_EMAIL_QUEUE " +
       "where id in (" +
       "  select id from (" +
-      "    select id from SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS " +
+      "    select id from UNIDEV_EMAIL_QUEUE " +
       "    where estado_envio = :status " +
       "    and id_modulo = :moduleId " +
       "    and (fecha_programado is null or fecha_programado <= sysdate) " +
@@ -28,20 +29,20 @@ public interface EmailQueueRepository extends JpaRepository<EmailQueueItem, Long
       @Param("limit") int limit);
 
   @Modifying
-  @Query(value = "update SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS " +
+  @Query(value = "update UNIDEV_EMAIL_QUEUE " +
       "set estado_envio = 'ENVIANDO' " +
       "where id in (:ids) and estado_envio = 'PENDIENTE' and id_modulo = :moduleId",
       nativeQuery = true)
   int markAsSending(@Param("ids") List<Long> ids, @Param("moduleId") long moduleId);
 
   @Modifying
-  @Query(value = "update SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS " +
+  @Query(value = "update UNIDEV_EMAIL_QUEUE " +
       "set estado_envio = 'ENVIADO', error_envio = null, fecha_envio = sysdate " +
       "where id = :id", nativeQuery = true)
   void markAsSent(@Param("id") long id);
 
   @Modifying
-  @Query(value = "update SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS " +
+  @Query(value = "update UNIDEV_EMAIL_QUEUE " +
       "set estado_envio = 'ERROR', error_envio = :error, reintentos = :retries, fecha_envio = sysdate " +
       "where id = :id", nativeQuery = true)
   void markAsError(
@@ -50,7 +51,7 @@ public interface EmailQueueRepository extends JpaRepository<EmailQueueItem, Long
       @Param("retries") int retries);
 
   @Modifying
-  @Query(value = "update SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS " +
+  @Query(value = "update UNIDEV_EMAIL_QUEUE " +
       "set estado_envio = 'PENDIENTE', error_envio = :error, reintentos = :retries, " +
       "fecha_programado = :nextDate " +
       "where id = :id", nativeQuery = true)
@@ -58,10 +59,10 @@ public interface EmailQueueRepository extends JpaRepository<EmailQueueItem, Long
       @Param("id") long id,
       @Param("error") String error,
       @Param("retries") int retries,
-      @Param("nextDate") java.sql.Timestamp nextDate);
+      @Param("nextDate") Timestamp nextDate);
 
   @Modifying
-  @Query(value = "update SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS " +
+  @Query(value = "update UNIDEV_EMAIL_QUEUE " +
       "set estado_envio = 'PENDIENTE' " +
       "where estado_envio = 'ENVIANDO' " +
       "and id_modulo = :moduleId " +
@@ -72,7 +73,7 @@ public interface EmailQueueRepository extends JpaRepository<EmailQueueItem, Long
       @Param("maxRetries") int maxRetries);
 
   @Modifying
-  @Query(value = "update SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS " +
+  @Query(value = "update UNIDEV_EMAIL_QUEUE " +
       "set estado_envio = 'ERROR', error_envio = :error, fecha_envio = sysdate " +
       "where estado_envio = 'ENVIANDO' " +
       "and id_modulo = :moduleId " +

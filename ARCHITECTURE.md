@@ -1,7 +1,9 @@
 # Arquitectura SMTP Service
 
 ## Objetivo
-Procesar la cola de correos `SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS` y enviar mensajes SMTP usando el contenido ya almacenado en `MENSAJE`.
+Procesar la cola de correos `UNIDEV_EMAIL_QUEUE` y enviar mensajes SMTP usando el contenido ya almacenado en `MENSAJE`.
+
+Este servicio no crea tablas ni administra plantillas. Solo consume la cola que genera y mantiene el backend de UniDev.
 
 ## Componentes
 - **Scheduler**: `EmailQueueProcessor`
