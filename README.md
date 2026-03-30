@@ -1,6 +1,6 @@
 # smtp-service
 
-Servicio SMTP que procesa la cola `SNIES_HECAA_V3.SN_NOT_CONTROL_ENVIOS` y envia correos con el contenido ya almacenado en `MENSAJE`.
+Servicio SMTP que procesa la cola `UNIDEV_EMAIL_QUEUE` y envia correos con el contenido ya almacenado en `MENSAJE`.
 
 ## Requisitos
 - Java 21
@@ -22,10 +22,12 @@ mvn install:install-file \
 ## Configuracion
 Copia `.env.example` a `.env` y completa credenciales:
 
-- Base de datos: `DB_URL`, `DB_USER`, `DB_PASSWORD`
+- Base de datos UniDev: `DB_URL`, `DB_USER`, `DB_PASSWORD`
 - SMTP: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
 - Scheduler: `SMTP_POLL_MS`, `SMTP_BATCH_SIZE`, `SMTP_MODULE_ID`
 - Recovery: `SMTP_MAX_RETRIES`, `SMTP_RECOVER_MINUTES`, `SMTP_RECOVER_INTERVAL_MS`, `SMTP_RETRY_DELAY_MINUTES`
+
+La tabla esperada por el servicio es `UNIDEV_EMAIL_QUEUE`, pero este servicio no la crea ni administra. Esa estructura la define y mantiene el backend de UniDev.
 
 ## Procesamiento
 - Seleccion FIFO por `FECHA_PROGRAMADO` (nulls first), `FECHA_CREACION`, `ID`.
