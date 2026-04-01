@@ -1,6 +1,6 @@
 # smtp-service
 
-Servicio SMTP que procesa la cola `UNIDEV_EMAIL_QUEUE` y envia correos con el contenido ya almacenado en `MENSAJE`.
+Servicio worker que procesa la cola `UNIDEV_EMAIL_QUEUE` y envia correos por Resend con el contenido ya almacenado en `MENSAJE`.
 
 ## Requisitos
 - Java 21
@@ -23,7 +23,7 @@ mvn install:install-file \
 Copia `.env.example` a `.env` y completa credenciales:
 
 - Base de datos UniDev: `DB_URL`, `DB_USER`, `DB_PASSWORD`
-- SMTP: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
+- Resend: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`
 - Scheduler: `SMTP_POLL_MS`, `SMTP_BATCH_SIZE`, `SMTP_MODULE_ID`
 - Recovery: `SMTP_MAX_RETRIES`, `SMTP_RECOVER_MINUTES`, `SMTP_RECOVER_INTERVAL_MS`, `SMTP_RETRY_DELAY_MINUTES`
 
@@ -32,7 +32,7 @@ La tabla esperada por el servicio es `UNIDEV_EMAIL_QUEUE`, pero este servicio no
 ## Procesamiento
 - Seleccion FIFO por `FECHA_PROGRAMADO` (nulls first), `FECHA_CREACION`, `ID`.
 - Marca `ENVIANDO` antes de enviar.
-- Envia SMTP con `ASUNTO` y `MENSAJE` (HTML).
+- Envia por Resend con `ASUNTO` y `MENSAJE` (HTML).
 
 ## Ejecucion
 

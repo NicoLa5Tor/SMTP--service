@@ -10,6 +10,8 @@ public class SmtpProperties {
   private long moduleId = 1;
   private String from;
   private String replyTo;
+  private String resendApiKey;
+  private String resendBaseUrl = "https://api.resend.com";
   private int maxErrorLength = 2000;
   private int maxRetries = 5;
   private int recoverMinutes = 10;
@@ -54,6 +56,22 @@ public class SmtpProperties {
 
   public void setReplyTo(String replyTo) {
     this.replyTo = replyTo;
+  }
+
+  public String getResendApiKey() {
+    return resendApiKey;
+  }
+
+  public void setResendApiKey(String resendApiKey) {
+    this.resendApiKey = resendApiKey;
+  }
+
+  public String getResendBaseUrl() {
+    return resendBaseUrl;
+  }
+
+  public void setResendBaseUrl(String resendBaseUrl) {
+    this.resendBaseUrl = resendBaseUrl;
   }
 
   public int getMaxErrorLength() {

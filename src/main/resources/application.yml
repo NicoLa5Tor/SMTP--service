@@ -14,25 +14,15 @@ spring:
           lob:
             non_contextual_creation: true
     open-in-view: false
-  mail:
-    host: ${SMTP_HOST:}
-    port: ${SMTP_PORT:587}
-    username: ${SMTP_USER:}
-    password: ${SMTP_PASSWORD:}
-    properties:
-      mail.smtp.auth: ${SMTP_AUTH:true}
-      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
-      mail.smtp.ssl.enable: ${SMTP_SSL:false}
-      mail.smtp.connectiontimeout: ${SMTP_CONN_TIMEOUT:10000}
-      mail.smtp.timeout: ${SMTP_TIMEOUT:10000}
-      mail.smtp.writetimeout: ${SMTP_WRITE_TIMEOUT:10000}
 
 smtp:
   poll-ms: ${SMTP_POLL_MS:10000}
   batch-size: ${SMTP_BATCH_SIZE:25}
   module-id: ${SMTP_MODULE_ID:1}
-  from: ${SMTP_FROM:}
-  reply-to: ${SMTP_REPLY_TO:}
+  from: ${RESEND_FROM_EMAIL:}
+  reply-to: ${RESEND_REPLY_TO:}
+  resend-api-key: ${RESEND_API_KEY:}
+  resend-base-url: ${RESEND_BASE_URL:https://api.resend.com}
   max-error-length: ${SMTP_MAX_ERROR_LENGTH:2000}
   max-retries: ${SMTP_MAX_RETRIES:5}
   recover-minutes: ${SMTP_RECOVER_MINUTES:10}
